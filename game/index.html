@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Plot — a 21-day gardening game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">🌱 Sunny Plot</div>
+  <div class="day-block"><span id="day-label">Day 1 of 21 · Sunseason</span><span id="day-note" class="day-note"></span></div>
+  <div class="stats"><span id="coins-label">40 coins</span><span id="ripe-label">0 ripe</span></div>
+</header>
+<div id="calendar" aria-label="Season calendar"></div>
+<main>
+  <section id="garden-wrap">
+    <canvas id="game" width="900" height="560" aria-label="Sunny Plot garden: four beds of crops. Use arrow keys to move, Enter to use the tool, number keys to pick seeds, W for the watering can, H to harvest, Space to end the day."></canvas>
+    <p id="hint">Click a plot to use the tool in hand · Arrows move · Enter uses tool · 1–5 seeds · W watering can · H harvest · Space ends the day</p>
+  </section>
+  <aside id="panel">
+    <section class="panel-box">
+      <h2>Tools</h2>
+      <div class="tool-row">
+        <button id="tool-can" class="tool selected" type="button" title="Watering can (W)">💧 Watering Can</button>
+        <button id="tool-harvest" class="tool" type="button" title="Harvest hand (H)">✋ Harvest</button>
+      </div>
+    </section>
+    <section class="panel-box">
+      <h2>Seed Packets</h2>
+      <div id="seeds"></div>
+      <p class="panel-note">Click a packet to plant it. Empty packet? Clicking buys one if you can afford it.</p>
+    </section>
+    <section class="panel-box">
+      <h2>Harvest Basket</h2>
+      <ul id="basket"></ul>
+      <p id="earned-label" class="panel-note">Earned 0 coins · 0 harvests</p>
+    </section>
+    <section class="panel-box">
+      <h2>Season Board</h2>
+      <ul class="board">
+        <li>★ <strong>Day 14 — Harvest Festival:</strong> every harvest pays +50%.</li>
+        <li>Harvest inside a crop’s best window to earn <strong>double</strong>.</li>
+        <li>Soil moisture carries between days; dry crops stall.</li>
+        <li>A harvest leaves compost — the next planting grows faster.</li>
+      </ul>
+    </section>
+    <button id="end-day" type="button">🌅 End Day (Space)</button>
+  </aside>
+</main>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="overlay" class="hidden">
+  <div class="overlay-card">
+    <h1 id="overlay-title">Sunny Plot</h1>
+    <p id="overlay-text"></p>
+    <button id="overlay-button" type="button">Start Gardening</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
